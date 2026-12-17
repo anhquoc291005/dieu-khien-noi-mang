@@ -1,0 +1,196 @@
+{
+ "rigidity": {
+  "b_nonrigid": {
+   "edges": 5,
+   "need": 7,
+   "rigid": false,
+   "connectivity": 2,
+   "redundantly_rigid": false,
+   "globally_rigid": false
+  },
+  "c_rigid": {
+   "edges": 7,
+   "need": 7,
+   "rigid": true,
+   "connectivity": 2,
+   "redundantly_rigid": false,
+   "globally_rigid": false
+  },
+  "d_global": {
+   "edges": 8,
+   "need": 7,
+   "rigid": true,
+   "connectivity": 3,
+   "redundantly_rigid": true,
+   "globally_rigid": true
+  },
+  "e_global": {
+   "edges": 8,
+   "need": 7,
+   "rigid": true,
+   "connectivity": 3,
+   "redundantly_rigid": true,
+   "globally_rigid": true
+  },
+  "decagon": {
+   "edges": 18,
+   "need": 17,
+   "rigid": true,
+   "connectivity": 3,
+   "redundantly_rigid": true,
+   "globally_rigid": true
+  }
+ },
+ "fig5_2": {
+  "max_edge_err": 4.1297454345112783e-10,
+  "shape_err": 3.471372680296116,
+  "vel_spread": 1.3471208746437015e-09,
+  "max_grad": 1.0424348973480533e-10,
+  "verdict": "đúng khoảng cách cạnh, SAI hình",
+  "graph": "b_nonrigid",
+  "T": 250,
+  "paper": "không đạt (không cứng)",
+  "verdict_at_T": "đúng khoảng cách cạnh, SAI hình",
+  "shape_err_at_T": 3.4713739139363846
+ },
+ "fig5_3": {
+  "max_edge_err": 1.9825385777494375e-10,
+  "shape_err": 3.304418202729894,
+  "vel_spread": 5.075845135468502e-10,
+  "max_grad": 3.10451155811437e-11,
+  "verdict": "đúng khoảng cách cạnh, SAI hình",
+  "graph": "b_nonrigid",
+  "T": 250,
+  "paper": "không đạt (không cứng)",
+  "verdict_at_T": "đúng khoảng cách cạnh, SAI hình",
+  "shape_err_at_T": 3.304432858745807
+ },
+ "fig5_4": {
+  "max_edge_err": 3.8259173607002595e-11,
+  "shape_err": 1.5716810327964245e-11,
+  "vel_spread": 1.8191288309368328e-10,
+  "max_grad": 7.367037149655702e-12,
+  "verdict": "ĐẠT đội hình mục tiêu",
+  "graph": "c_rigid",
+  "T": 400,
+  "paper": "đạt",
+  "verdict_at_T": "chưa hội tụ",
+  "shape_err_at_T": 0.08627450181522754
+ },
+ "fig5_5": {
+  "max_edge_err": 1.2511893743294422e-09,
+  "shape_err": 2.351141009157469,
+  "vel_spread": 5.872897477275144e-09,
+  "max_grad": 3.099500218638476e-10,
+  "verdict": "đúng khoảng cách cạnh, SAI hình",
+  "graph": "c_rigid",
+  "T": 400,
+  "paper": "lật cục bộ",
+  "verdict_at_T": "đúng khoảng cách cạnh, SAI hình",
+  "shape_err_at_T": 2.353036394575264
+ },
+ "fig5_6": {
+  "max_edge_err": 3.346318777630586e-10,
+  "shape_err": 1.6561940657905243e-10,
+  "vel_spread": 1.1689525283163407e-09,
+  "max_grad": 7.854585234141408e-11,
+  "verdict": "ĐẠT đội hình mục tiêu",
+  "graph": "d_global",
+  "T": 1000,
+  "paper": "đạt",
+  "verdict_at_T": "ĐẠT đội hình mục tiêu",
+  "shape_err_at_T": 0.00177032181260234
+ },
+ "fig5_7": {
+  "max_edge_err": 3.2152058793144533e-12,
+  "shape_err": 1.6920654208446104e-12,
+  "vel_spread": 1.1690858948152858e-11,
+  "max_grad": 7.722229235462165e-13,
+  "verdict": "ĐẠT đội hình mục tiêu",
+  "graph": "e_global",
+  "T": 300,
+  "paper": "đạt",
+  "verdict_at_T": "chưa hội tụ",
+  "shape_err_at_T": 0.21844534924898806
+ },
+ "fig5_10_k1": {
+  "max_edge_err": 5.568619883833392e-05,
+  "shape_err": 0.0034431679231509255,
+  "vel_spread": 8.947411503752518e-08,
+  "max_grad": 8.52852909022405e-07,
+  "verdict": "ĐẠT đội hình mục tiêu",
+  "k": 1,
+  "T": 200,
+  "t_conv": 63.08769589863288,
+  "speed_final": 1.3133664353524168,
+  "cpu": 4.0
+ },
+ "fig5_11_k5": {
+  "max_edge_err": 0.0011927574490504522,
+  "shape_err": 0.01612080018035678,
+  "vel_spread": 3.3577136912878136e-06,
+  "max_grad": 6.79173085415014e-05,
+  "verdict": "ĐẠT đội hình mục tiêu",
+  "k": 5,
+  "T": 400,
+  "t_conv": 233.94464821607204,
+  "speed_final": 0.669149445953399,
+  "cpu": 12.2
+ },
+ "fig5_9_k0": {
+  "max_edge_err": 3.2481133651840466e-05,
+  "shape_err": 0.0026290587377603334,
+  "vel_spread": 9.398579184245088e-08,
+  "max_grad": 5.507705017737251e-07,
+  "verdict": "ĐẠT đội hình mục tiêu",
+  "k": 0,
+  "T": 15000,
+  "t_conv": 57.50958493082181,
+  "speed_final": 3.549079633951297,
+  "cpu": 9.5
+ },
+ "k_sweep": {
+  "0.1": NaN,
+  "0.2": NaN,
+  "0.3": NaN,
+  "0.5": 40.50675112518753,
+  "0.7": NaN,
+  "1": 63.51058509751625,
+  "1.5": 82.01366894482413,
+  "2": 104.01733622270378,
+  "3": 147.52458743123853,
+  "4": 191.0318386397733,
+  "5": 234.0390065010835,
+  "7": 319.5532588764794,
+  "10": 447.57459576596096
+ },
+ "monte_carlo": {
+  "n": 200,
+  "counts": {
+   "b_nonrigid": {
+    "đạt đội hình": 0,
+    "đúng cạnh, sai hình": 200,
+    "kẹt cân bằng sai": 0,
+    "chưa hội tụ": 0
+   },
+   "c_rigid": {
+    "đạt đội hình": 15,
+    "đúng cạnh, sai hình": 185,
+    "kẹt cân bằng sai": 0,
+    "chưa hội tụ": 0
+   },
+   "d_global": {
+    "đạt đội hình": 124,
+    "đúng cạnh, sai hình": 0,
+    "kẹt cân bằng sai": 76,
+    "chưa hội tụ": 0
+   },
+   "e_global": {
+    "đạt đội hình": 127,
+    "đúng cạnh, sai hình": 0,
+    "kẹt cân bằng sai": 73,
+    "chưa hội tụ": 0
+   }
+  }
+ }
+}

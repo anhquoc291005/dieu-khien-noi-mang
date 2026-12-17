@@ -1,0 +1,13 @@
+# Moi truong Python
+.venv/
+__pycache__/
+*.pyc
+
+# Bai bao goc (co ban quyen Elsevier) - tai qua DOI trong README
+1-s2.0-S0096300322008943-main.pdf
+*.pdf
+
+# File tam cua he dieu hanh / editor
+.DS_Store
+.vscode/
+~$*.pptx
