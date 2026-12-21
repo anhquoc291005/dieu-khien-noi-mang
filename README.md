@@ -15,6 +15,7 @@ File PDF của bài báo không có trong repo vì lý do bản quyền; xem bà
 | [kich_ban_thuyet_trinh.md](kich_ban_thuyet_trinh.md) | Kịch bản thuyết trình (13 slide, khoảng 14 phút) |
 | [slide_thuyet_trinh.pptx](slide_thuyet_trinh.pptx) | Slide thuyết trình |
 | [code/](code/) | `model.py` (hệ động lực, luật điều khiển), `graphs.py` (đồ thị, kiểm tra tính cứng), `run_all.py` (chạy toàn bộ thí nghiệm) |
+| [matlab/](matlab/) | `mo_phong_doi_hinh.m` — mô phỏng bằng MATLAB (ngũ giác, đồ thị cứng toàn cục); xem [HUONG_DAN_MATLAB.md](matlab/HUONG_DAN_MATLAB.md) |
 | [figures/](figures/) | Hình kết quả và `results.json` |
 
 ## Chạy lại mô phỏng
