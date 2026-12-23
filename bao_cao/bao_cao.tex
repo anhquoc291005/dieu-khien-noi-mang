@@ -1,0 +1,758 @@
+% !TeX program = xelatex
+% Biên dịch: latexmk -xelatex bao_cao.tex   (hoặc chạy xelatex ba lần)
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage[fontsize=13pt]{scrextend}
+\usepackage{fontspec}
+\usepackage{amsmath,amsthm}
+\usepackage{unicode-math}
+\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{\setmainfont{Times New Roman}}
+\IfFontExistsTF{TeX Gyre Termes Math}{\setmathfont{TeX Gyre Termes Math}}{}
+\setmonofont{DejaVu Sans Mono}[Scale=0.8]
+\usepackage[a4paper,left=3cm,right=2cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{graphicx,booktabs,array,tabularx,longtable,caption,float,enumitem,xcolor,eso-pic,etoolbox}
+\usepackage{setspace,indentfirst,titlesec,tocloft,listings,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\graphicspath{{hinh/}}
+
+%% ===== THÔNG TIN TRÊN BÌA: điền vào giữa cặp ngoặc nhọn =====
+\newcommand{\HoTenMot}{Đồng Anh Quốc}   % họ tên học viên 1
+\newcommand{\MSSVMot}{20236299}
+\newcommand{\HoTenHai}{Phạm Văn Thủy}   % họ tên học viên 2
+\newcommand{\MSSVHai}{20236334}
+\newcommand{\MaLop}{173132}
+\newcommand{\GVHD}{TS. Phạm Văn Tuynh}
+\newcommand{\TenDeTai}{ĐIỀU KHIỂN ĐỘI HÌNH HỆ ĐA TÁC TỬ\\VỚI CẤU HÌNH HÌNH HỌC MỤC TIÊU}
+%% ============================================================
+
+\hypersetup{pdftitle={Điều khiển đội hình hệ đa tác tử với cấu hình hình học mục tiêu}}
+\onehalfspacing
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{3pt}
+\emergencystretch=2em
+\setcounter{topnumber}{3}\setcounter{totalnumber}{4}\renewcommand{\topfraction}{.96}\renewcommand{\bottomfraction}{.9}\renewcommand{\textfraction}{.07}\renewcommand{\floatpagefraction}{.75}
+\setlist{nosep,leftmargin=1.4cm}
+
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{DANH MỤC HÌNH VẼ}
+\renewcommand{\listtablename}{DANH MỤC BẢNG BIỂU}
+\renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\chaptername}{CHƯƠNG}
+\renewcommand{\appendixname}{PHỤ LỤC}
+\renewcommand{\proofname}{Chứng minh}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=centering}
+\captionsetup[table]{position=top,skip=5pt}
+
+\titleformat{\chapter}[block]{\normalfont\large\bfseries\centering}{\chaptertitlename\ \thechapter.}{0.5em}{}
+\titlespacing*{\chapter}{0pt}{-12pt}{16pt}
+\titleformat{\section}{\normalfont\normalsize\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\itshape}{\thesubsection}{0.6em}{}
+\setcounter{tocdepth}{2}
+\renewcommand{\cfttoctitlefont}{\hfill\large\bfseries}\renewcommand{\cftaftertoctitle}{\hspace*{\fill}}\setlength{\cftbeforetoctitleskip}{0pt}\setlength{\cftaftertoctitleskip}{14pt}
+\renewcommand{\cftloftitlefont}{\hfill\large\bfseries}\renewcommand{\cftafterloftitle}{\hspace*{\fill}}\setlength{\cftbeforeloftitleskip}{0pt}\setlength{\cftafterloftitleskip}{14pt}
+\renewcommand{\cftlottitlefont}{\hfill\large\bfseries}\renewcommand{\cftafterlottitle}{\hspace*{\fill}}\setlength{\cftbeforelottitleskip}{0pt}\setlength{\cftafterlottitleskip}{14pt}
+\renewcommand{\cftchappresnum}{\chaptertocname\ }\newcommand{\chaptertocname}{CHƯƠNG}
+\renewcommand{\cftchapaftersnum}{.}\setlength{\cftchapnumwidth}{3.1cm}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftfigpresnum}{Hình }\setlength{\cftfignumwidth}{2cm}
+\renewcommand{\cfttabpresnum}{Bảng }\setlength{\cfttabnumwidth}{2cm}
+\setlength{\cftfigindent}{0pt}\setlength{\cfttabindent}{0pt}
+\setlength{\cftbeforechapskip}{3pt}
+
+\newtheorem{dinhly}{Định lý}[chapter]
+\newtheorem{bode}[dinhly]{Bổ đề}
+\theoremstyle{definition}\newtheorem{dinhnghia}[dinhly]{Định nghĩa}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\dg}{^{*}}
+\newcommand{\bai}{\cite{xiao2023}}
+\newcommand{\chuongphu}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}}
+
+\lstset{language=Matlab,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,
+ keepspaces=true,numbers=left,numberstyle=\tiny\color{gray},numbersep=6pt,frame=single,rulecolor=\color{black!30},
+ commentstyle=\color{green!40!black},keywordstyle=\color{blue!70!black},stringstyle=\color{red!60!black},
+ xleftmargin=1.6em,aboveskip=8pt,belowskip=8pt,showstringspaces=false,basewidth=0.5em}
+
+\begin{document}
+%==================== BÌA ====================
+\begin{titlepage}
+\newgeometry{left=2.6cm,right=2.6cm,top=2.3cm,bottom=2.3cm}
+\AddToShipoutPictureBG*{\AtPageCenter{\makebox(0,0){\includegraphics[width=18.8cm,height=27.4cm]{khung_bia.jpg}}}}
+\centering\singlespacing
+{\fontsize{19}{25}\selectfont\bfseries ĐẠI HỌC BÁCH KHOA HÀ NỘI\par}
+\vspace{2pt}
+{\fontsize{16}{21}\selectfont\bfseries TRƯỜNG ĐIỆN -- ĐIỆN TỬ\par}
+\vspace{4pt}\rule{6.3cm}{0.6pt}\par
+\vspace{1.1cm}
+\includegraphics[height=5.6cm]{logo.jpg}\par
+\vspace{1.1cm}
+{\fontsize{20}{27}\selectfont\bfseries BÀI TẬP LỚN 20261\par EE4829 Điều Khiển Nối Mạng\par}
+\vspace{0.7cm}
+{\fontsize{20}{27}\selectfont\bfseries ĐỀ TÀI:\par}\vspace{4pt}
+{\fontsize{17}{24}\selectfont\bfseries \TenDeTai\par}
+\vspace{1.5cm}
+{\fontsize{14}{24}\selectfont\bfseries
+\begin{tabular}{@{}l@{\hspace{0.2cm}:\hspace{0.2cm}}p{6.8cm}@{\hspace{0.2cm}}l@{\hspace{0.2cm}:\hspace{0.2cm}}p{2.1cm}@{}}
+Họ và tên & \HoTenMot & MSSV & \MSSVMot\\[3pt]
+Họ và tên & \HoTenHai & MSSV & \MSSVHai\\[3pt]
+Mã lớp & \multicolumn{3}{@{}l}{\MaLop}\\[3pt]
+GVHD & \multicolumn{3}{@{}l}{\GVHD}
+\end{tabular}\par}
+\vfill
+{\fontsize{14}{18}\selectfont Hà Nội, 12/2026\par}
+\vspace{0.7cm}
+\restoregeometry
+\end{titlepage}
+
+\pagenumbering{roman}\setcounter{page}{2}
+%==================== LỜI NÓI ĐẦU ====================
+\chuongphu{LỜI NÓI ĐẦU}
+
+Đàn chim di cư và đàn cá có thể giữ đội hình khi di chuyển mà không cần một cá thể chỉ huy. Mỗi cá thể chỉ quan sát vài cá thể ở gần rồi tự điều chỉnh chuyển động của mình. Trong kỹ thuật, một nhóm robot hoặc máy bay không người lái (UAV) cũng cần khả năng này khi bay tiết kiệm năng lượng, dựng mạng liên lạc tại vùng thiên tai hay cùng thực hiện một nhiệm vụ. Bài toán đặt ra là thiết kế luật điều khiển cho từng tác tử, chỉ dựa trên thông tin trao đổi với các tác tử lân cận, sao cho cả nhóm tạo thành một hình cho trước và chuyển động cùng vận tốc.
+
+Bài toán này gắn trực tiếp với học phần \emph{Điều khiển nối mạng}, vì cấu trúc mạng tương tác quyết định nhóm tác tử có đạt được đội hình hay không. Từ đó, chúng em chọn đề tài ``Điều khiển đội hình hệ đa tác tử với cấu hình hình học mục tiêu'', dựa trên bài báo của Xiao và Zhou đăng trên tạp chí \emph{Applied Mathematics and Computation} năm 2023.
+
+Báo cáo có ba mục tiêu. Thứ nhất là trình bày lại cơ sở lý thuyết của phương pháp, gồm tính cứng của đồ thị, hàm thế nhân tạo và phân tích ổn định theo Lyapunov. Thứ hai là lập trình lại mô hình và đối chiếu kết quả với các hình mô phỏng trong bài báo. Thứ ba là khảo sát những điểm bài báo còn để ngỏ, gồm vai trò của hệ số đồng thuận vận tốc và khả năng hội tụ từ điều kiện đầu ngẫu nhiên.
+
+Nội dung được chia thành năm chương. Chương 1 giới thiệu bài toán. Chương 2 trình bày cơ sở lý thuyết. Chương 3 phân tích luật điều khiển và tính ổn định. Chương 4 trình bày kết quả tái hiện mô phỏng. Chương 5 trình bày các thí nghiệm mở rộng. Mã nguồn Matlab được đưa vào phụ lục.
+
+Chúng em xin cảm ơn giảng viên phụ trách học phần đã hướng dẫn trong quá trình thực hiện bài tập lớn. Do kiến thức và thời gian còn hạn chế, báo cáo khó tránh khỏi thiếu sót. Chúng em mong nhận được góp ý của thầy cô để hoàn thiện hơn.
+
+\vspace{0.5cm}
+\hfill\begin{minipage}{6.5cm}\centering \textit{Hà Nội, tháng 12 năm 2026}\\ Nhóm sinh viên thực hiện\end{minipage}
+
+\cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{MỤC LỤC}
+{\setstretch{1}\tableofcontents}
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{DANH MỤC HÌNH VẼ}
+{\setstretch{1.15}\listoffigures}
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{DANH MỤC BẢNG BIỂU}
+{\setstretch{1.15}\listoftables}
+
+\chuongphu{DANH MỤC KÝ HIỆU VÀ CHỮ VIẾT TẮT}
+\begingroup\setstretch{1.2}
+\begin{longtable}{@{}>{\raggedright}p{3.6cm}p{11.6cm}@{}}
+\toprule \textbf{Ký hiệu} & \textbf{Ý nghĩa}\\ \midrule\endhead
+\bottomrule\endfoot
+$N$ & Số tác tử\\
+$r_i,\ v_i,\ u_i$ & Vị trí, vận tốc và gia tốc điều khiển của tác tử $i$, thuộc $\R^2$\\
+$\theta_i,\ n(i)$ & Góc hướng của $v_i$ và vectơ đơn vị vuông góc với $v_i$\\
+$G=(V,E)$ & Đồ thị kề với tập đỉnh $V$ và tập cạnh $E$\\
+$\alpha_i^j,\ A_G$ & Phần tử (0 hoặc 1) của ma trận kề và ma trận kề\\
+$d\dg_{ij},\ B_G$ & Khoảng cách mong muốn trên cạnh $(i,j)$ và ma trận trọng số\\
+$d_{ij}$ & Khoảng cách thực $\norm{r_i-r_j}$\\
+$L$ & Ma trận Laplace của đồ thị\\
+$R(p)$ & Ma trận cứng của khung $(G,p)$\\
+$\kappa$ & Độ liên thông đỉnh\\
+$P(d),\ P_i,\ \Phi$ & Hàm thế của một cạnh, thế năng của tác tử $i$ và thế năng toàn hệ\\
+$k$ & Hệ số đồng thuận vận tốc, $k\ge0$\\
+$V,\ E(t)$ & Hàm Lyapunov của bài báo và năng lượng cơ học của hệ\\
+$U^0,\ U\dg$ & Tập điều kiện đầu dẫn tới đúng đội hình và tới cân bằng sai\\
+$\bar v$ & Vận tốc trung bình của các tác tử\\
+UAV & Máy bay không người lái (Unmanned Aerial Vehicle)\\
+\end{longtable}
+\endgroup
+\noindent Các đại lượng trong mô phỏng không có thứ nguyên, giống bài báo gốc.
+
+\clearpage\pagenumbering{arabic}
+%==================== CHƯƠNG 1 ====================
+\chapter{TỔNG QUAN}
+
+\section{Bối cảnh và ứng dụng}
+
+Hệ đa tác tử là hệ gồm nhiều phần tử có khả năng tự ra quyết định và trao đổi thông tin với nhau. Trong bài toán chuyển động bầy đàn, mỗi tác tử điều chỉnh chuyển động theo các tác tử lân cận, từ đó cả nhóm đạt được hành vi chung. Một nhóm robot đơn giản nhờ vậy có thể thực hiện nhiệm vụ mà một robot đơn lẻ khó đảm nhận, với chi phí thấp hơn~\bai.
+
+Giữ đội hình là yêu cầu quan trọng của nhiều ứng dụng. Bài báo gốc nêu các ví dụ như bay theo đội hình để giảm năng lượng tiêu thụ, dùng nhóm UAV để dựng nhanh mạng liên lạc ở vùng thiên tai, và trình diễn UAV. Trong trường hợp trình diễn, vị trí của từng UAV thường được tính sẵn và áp đặt qua định vị GPS, nên nhóm không tự tổ chức~\bai. Báo cáo này xét trường hợp khó hơn, khi đội hình phải hình thành từ tương tác giữa các tác tử.
+
+Tổng quan của Oh, Park và Ahn~\cite{oh2015} phân loại các phương pháp điều khiển đội hình theo đại lượng được đo và đại lượng được điều khiển, thành ba nhóm dựa trên vị trí, dựa trên độ dịch chuyển và dựa trên khoảng cách. Phương pháp trong báo cáo thuộc nhóm thứ ba, vì đội hình mục tiêu được mô tả bằng khoảng cách giữa các cặp tác tử.
+
+\section{Phát biểu bài toán}
+
+Xét $N$ tác tử chuyển động trên mặt phẳng. Tác tử $i$ có vị trí $r_i\in\R^2$, vận tốc $v_i\in\R^2$ và được điều khiển thông qua gia tốc $u_i\in\R^2$. Cho trước một hình mục tiêu, ví dụ ngũ giác đều. Cần thiết kế $u_i$ chỉ phụ thuộc thông tin của tác tử $i$ và các tác tử có liên kết với nó, sao cho hai yêu cầu sau được thỏa mãn khi $t\to\infty$:
+\begin{enumerate}
+\item Đồng thuận chuyển động: $v_i-v_j\to0$ với mọi cặp $(i,j)$.
+\item Đạt đội hình: $\norm{r_i-r_j}\to d\dg_{ij}$ trên các cạnh của đồ thị, và hình tạo thành trùng với hình mục tiêu.
+\end{enumerate}
+
+Hình mục tiêu được xác định sai khác một phép tịnh tiến, quay hoặc lấy đối xứng gương, vì các phép biến đổi này không làm thay đổi khoảng cách. Yêu cầu thứ hai gồm hai vế và vế sau không tự suy ra từ vế trước. Chương~\ref{ch:mophong} sẽ cho thấy có trường hợp mọi cạnh đều đúng độ dài nhưng hình tạo thành vẫn sai.
+
+\section{Bài báo gốc và hướng tiếp cận}
+
+Theo tổng quan trong~\bai, các nghiên cứu trước đó về đội hình với mô hình tích phân kép chủ yếu tạo được các hình đơn giản như đường thẳng, tam giác, hình vuông và đường tròn. Xiao và Zhou đặt mục tiêu tạo đội hình có cấu hình hình học tùy ý mà không cần tác tử dẫn đầu. Phương pháp gồm năm bước:
+\begin{enumerate}
+\item Chọn hình mục tiêu.
+\item Thiết kế một đồ thị cứng toàn cục trên các đỉnh của hình.
+\item Lấy độ dài các cạnh của đồ thị làm khoảng cách mong muốn $d\dg_{ij}$.
+\item Đưa các khoảng cách này vào luật điều khiển gồm lực thế, đồng thuận hướng và đồng thuận vận tốc.
+\item Chứng minh ổn định bằng phương pháp Lyapunov và nguyên lý bất biến LaSalle.
+\end{enumerate}
+
+Điểm mới của bài báo là đưa lý thuyết hiện thực hóa đồ thị vào hàm thế. Nhờ đó, câu hỏi ``cần liên kết những tác tử nào'' có câu trả lời dựa trên tính chất của đồ thị.
+
+\section{Mục tiêu và phạm vi của báo cáo}
+
+Báo cáo thực hiện bốn nội dung sau:
+\begin{enumerate}
+\item Trình bày cơ sở lý thuyết và chứng minh ổn định của phương pháp, kèm nhận xét về các bước lập luận.
+\item Tái hiện các mô phỏng trong mục 5 của bài báo, gồm ảnh hưởng của loại đồ thị với $N=5$ và ảnh hưởng của hệ số $k$ với $N=10$.
+\item Thực hiện ba thí nghiệm mở rộng: kiểm chứng năng lượng, quét hệ số $k$ và thử Monte Carlo với điều kiện đầu ngẫu nhiên.
+\item Xây dựng chương trình Matlab cho toàn bộ các thí nghiệm trên.
+\end{enumerate}
+
+Phạm vi giới hạn ở chuyển động trong mặt phẳng, đồ thị vô hướng và không đổi theo thời gian. Báo cáo không xét trễ truyền thông, nhiễu đo hoặc giới hạn của cơ cấu chấp hành. Các kết quả đều là kết quả mô phỏng, chưa có thực nghiệm trên thiết bị thật.
+
+%==================== CHƯƠNG 2 ====================
+\chapter{CƠ SỞ LÝ THUYẾT}
+
+\section{Mô hình tích phân kép}
+
+Mỗi tác tử được xem là một chất điểm có khối lượng đơn vị. Theo định luật II Newton, chuyển động của tác tử được mô tả bởi
+\begin{equation}\label{eq:tichphankep}
+\dot r_i=v_i,\qquad \dot v_i=u_i,\qquad i=1,\dots,N.
+\end{equation}
+
+Robot và UAV được tác động bằng lực nên không thể đổi vận tốc tức thời. Mô hình~\eqref{eq:tichphankep} thể hiện được quán tính này, trong khi mô hình bậc nhất $\dot r_i=u_i$ thì không. Đổi lại, bài toán điều khiển khó hơn: do có quán tính, tác tử có thể vượt quá vị trí cân bằng rồi dao động. Luật điều khiển vì vậy cần một thành phần làm tiêu tán năng lượng của chuyển động tương đối.
+
+\section{Đồ thị và ma trận Laplace}
+
+Quan hệ tương tác giữa các tác tử được mô tả bằng đồ thị vô hướng $G=(V,E)$. Mỗi đỉnh là một tác tử, mỗi cạnh $(i,j)$ cho biết tác tử $i$ và $j$ có trao đổi thông tin. Ma trận kề $A_G=(\alpha_i^j)$ có $\alpha_i^j=1$ nếu tồn tại cạnh $(i,j)$ và bằng 0 trong trường hợp ngược lại. Ma trận trọng số $B_G=(d\dg_{ij})$ lưu khoảng cách mong muốn trên các cạnh.
+
+Ma trận Laplace của đồ thị được định nghĩa bởi
+\begin{equation}\label{eq:laplace}
+L=\operatorname{diag}\Big(\sum_{j}\alpha_1^j,\dots,\sum_j\alpha_N^j\Big)-A_G .
+\end{equation}
+
+Từ định nghĩa suy ra thành phần thứ $i$ của $Lx$ là $\sum_j\alpha_i^j(x_i-x_j)$, tức tổng chênh lệch giữa đỉnh $i$ và các đỉnh kề. Ba tính chất sau được dùng trong phần phân tích ổn định~\cite{olfati2004}:
+\begin{itemize}
+\item Tổng mỗi hàng của $L$ bằng 0, nên $L\mathbf 1=0$.
+\item $L$ đối xứng và nửa xác định dương, vì
+\begin{equation}\label{eq:dangtoanphuong}
+x\T Lx=\tfrac12\sum_{i,j}\alpha_i^j(x_i-x_j)^2\ge0 .
+\end{equation}
+\item Nếu đồ thị liên thông thì $\ker L=\operatorname{span}\{\mathbf 1\}$.
+\end{itemize}
+
+Ý nghĩa của tính chất thứ ba là: khi $Lx=0$ thì mọi thành phần của $x$ bằng nhau. Do đó luật $\dot v=-k(L\otimes I_2)v$ kéo vận tốc của các tác tử về cùng một giá trị, với điều kiện đồ thị liên thông. Tích Kronecker với $I_2$ thể hiện việc áp $L$ riêng cho từng tọa độ.
+
+\section{Tính cứng của đồ thị}
+
+\subsection{Khái niệm}
+
+Luật điều khiển chỉ tác động lên khoảng cách của các cặp có cạnh nối. Vì vậy cần biết khi nào độ dài các cạnh đủ để xác định hình dạng của cả đội hình. Lý thuyết đồ thị cứng trả lời câu hỏi này. Có thể hình dung mỗi cạnh là một thanh cứng, mỗi đỉnh là một khớp quay.
+
+\begin{dinhnghia}[Khung, tương đương và tương đẳng~\bai]
+Một hiện thực hóa $p$ gán cho mỗi đỉnh $i$ một vị trí $p_i\in\R^2$. Cặp $(G,p)$ gọi là một khung. Hai khung $(G,p)$ và $(G,q)$ \emph{tương đương} nếu $\norm{p_i-p_j}=\norm{q_i-q_j}$ trên mọi cạnh, và \emph{tương đẳng} nếu đẳng thức đó đúng với mọi cặp đỉnh.
+\end{dinhnghia}
+
+\begin{dinhnghia}[Cứng và cứng toàn cục~\bai]
+Khung $(G,p)$ là \emph{cứng} nếu mọi khung tương đương ở đủ gần nó đều tương đẳng với nó. Khung là \emph{cứng toàn cục} nếu mọi khung tương đương với nó đều tương đẳng với nó.
+\end{dinhnghia}
+
+Khung không cứng có thể biến dạng liên tục mà không làm thay đổi độ dài thanh nào. Khung cứng không biến dạng liên tục được, nhưng một phần của khung vẫn có thể lật sang vị trí khác. Chỉ khung cứng toàn cục mới loại bỏ cả hai khả năng này, nên độ dài các cạnh xác định duy nhất hình dạng.
+
+\subsection{Điều kiện kiểm tra}
+
+Đội hình $N$ điểm trên mặt phẳng có $2N$ tọa độ. Hai phép tịnh tiến và một phép quay không làm thay đổi khoảng cách, nên còn $2N-3$ bậc tự do cần ràng buộc. Mỗi cạnh ràng buộc nhiều nhất một bậc tự do, do đó khung cứng phải có ít nhất $2N-3$ cạnh. Số cạnh đủ lớn vẫn chưa bảo đảm tính cứng, vì các cạnh có thể tập trung ở một phần của đồ thị.
+
+\begin{bode}[Định lý Laman~\cite{laman1970}]\label{bd:laman}
+Trong mặt phẳng, đồ thị $G$ với $N\ge2$ đỉnh là cứng tổng quát khi và chỉ khi $G$ chứa một đồ thị con bao trùm có đúng $2N-3$ cạnh, trong đó mọi tập $m\ge2$ đỉnh có không quá $2m-3$ cạnh giữa chúng.
+\end{bode}
+
+Trên máy tính, tính cứng được kiểm tra qua ma trận cứng $R(p)$ có kích thước $|E|\times2N$. Lấy đạo hàm của điều kiện $\norm{p_i-p_j}^2=\text{const}$ theo thời gian được $(p_i-p_j)\T(\dot p_i-\dot p_j)=0$. Mỗi cạnh cho một phương trình như vậy, viết chung thành $R(p)\dot p=0$. Nếu
+\begin{equation}\label{eq:hang}
+\operatorname{rank}R(p)=2N-3
+\end{equation}
+thì chỉ còn các chuyển động tịnh tiến và quay thỏa mãn phương trình, và khung được gọi là \emph{cứng vô cùng bé}. Khi các đỉnh ở vị trí tổng quát, điều kiện~\eqref{eq:hang} tương đương với tính cứng.
+
+\begin{bode}[Điều kiện cứng toàn cục~\cite{hendrickson1992,connelly2005,jackson2005}]\label{bd:jj}
+Trong mặt phẳng, đồ thị có $N\ge4$ đỉnh là cứng toàn cục tổng quát khi và chỉ khi nó 3-liên thông và cứng dư thừa, tức vẫn cứng sau khi bỏ một cạnh bất kỳ.
+\end{bode}
+
+Hai điều kiện của Bổ đề~\ref{bd:jj} có ý nghĩa hình học rõ ràng. Nếu bỏ hai đỉnh mà đồ thị bị tách rời, ta có thể lật một phần của khung qua đường thẳng nối hai đỉnh đó. Nếu bỏ một cạnh mà khung mất tính cứng, ta có thể biến dạng khung cho tới khi cạnh vừa bỏ trở lại đúng độ dài ở một hình khác.
+
+\subsection{Áp dụng cho các đồ thị trong bài báo}
+
+Hình~\ref{fig:dothi} vẽ hình mục tiêu ngũ giác đều và bốn đồ thị được bài báo khảo sát. Khoảng cách mong muốn bằng 5 trên các cạnh của ngũ giác và bằng $10\sin(0{,}3\pi)\approx8{,}09$ trên các đường chéo. Với $N=10$, bài báo dùng đồ thị có 10 cạnh vòng ngoài và 8 dây cung, được vẽ lại ở Hình~\ref{fig:thapgiac}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{do_thi_ngu_giac.pdf}
+\caption{Hình mục tiêu (a) và bốn đồ thị kề với $N=5$: (b) không cứng, (c) cứng, (d) và (e) cứng toàn cục}\label{fig:dothi}
+\end{figure}
+
+Bảng~\ref{tab:cung} là kết quả kiểm tra bằng chương trình. Tính cứng được xét ở vị trí ngẫu nhiên để phản ánh tính chất tổng quát của đồ thị. Cột cuối là hạng của ma trận cứng tính tại đúng hình mục tiêu.
+
+\begin{table}[H]\centering
+\caption{Phân loại tính cứng của năm đồ thị}\label{tab:cung}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Đồ thị & $|E|$ & $2N-3$ & Cứng & $\kappa$ & \begin{tabular}{@{}c@{}}Cứng\\dư thừa\end{tabular} & \begin{tabular}{@{}c@{}}Cứng\\toàn cục\end{tabular} & \begin{tabular}{@{}c@{}}Hạng $R$ tại\\hình mục tiêu\end{tabular}\\ \midrule
+(b) & 5 & 7 & Không & 2 & Không & Không & 5\\
+(c) & 7 & 7 & Có & 2 & Không & Không & 7\\
+(d) & 8 & 7 & Có & 3 & Có & Có & 7\\
+(e) & 8 & 7 & Có & 3 & Có & Có & 7\\
+Thập giác & 18 & 17 & Có & 3 & Có & Có & 16\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Kết quả phân loại trùng với bài báo. Đồ thị (c) có đủ 7 cạnh nhưng đỉnh 5 chỉ nối với đỉnh 1 và đỉnh 4, nên có thể lật qua đường thẳng 1--4. Đồ thị (d) và (e) thêm một cạnh và trở thành cứng toàn cục.
+
+Trường hợp thập giác cần lưu ý. Đồ thị này cứng toàn cục theo nghĩa tổng quát, nhưng tại đúng thập giác đều, ma trận cứng chỉ có hạng 16, nhỏ hơn 17. Hình thập giác đều có tính đối xứng cao nên không phải vị trí tổng quát, và khung tại đó không cứng vô cùng bé. Mục~\ref{sec:k} sẽ chỉ ra ảnh hưởng của điều này đến giai đoạn cuối của quá trình hội tụ.
+
+Riêng với ngũ giác đều, có thể kiểm tra trực tiếp tại hình mục tiêu bằng ma trận ứng suất. Đồ thị (d) và (e) đều có một ứng suất tự cân bằng, và ma trận ứng suất tương ứng nửa xác định dương với hai trị riêng khác 0 là $0{,}73$ và $1{,}63$, tức có hạng $N-3=2$. Kết hợp với hạng 7 của ma trận cứng, tiêu chuẩn của Connelly~\cite{connelly1982} cho phép kết luận khung cứng toàn cục ngay tại ngũ giác đều.
+
+\section{Phương pháp Lyapunov và nguyên lý LaSalle}
+
+Hệ $N$ tác tử với luật điều khiển phi tuyến không có nghiệm giải tích đơn giản. Phương pháp Lyapunov thứ hai cho phép kết luận về hành vi của nghiệm mà không cần giải hệ. Ta tìm một hàm $V$ bị chặn dưới và có $\dot V\le0$ dọc theo nghiệm.
+
+Khi $\dot V$ chỉ không dương, nguyên lý bất biến LaSalle~\cite{khalil2002} cho kết luận mạnh hơn: nếu nghiệm nằm trong một tập compact bất biến dương và $V$ khả vi liên tục, nghiệm sẽ tiến tới tập bất biến lớn nhất chứa trong $\{\dot V=0\}$.
+
+Trong bài toán đội hình, vị trí tuyệt đối có thể tiến ra vô cùng vì cả nhóm vẫn chuyển động. Do đó cần xét hệ trong tọa độ tương đối $(r_i-r_j,\,v_i)$. Phép chuyển này hợp lệ vì luật điều khiển chỉ phụ thuộc hiệu vị trí.
+
+%==================== CHƯƠNG 3 ====================
+\chapter{LUẬT ĐIỀU KHIỂN VÀ PHÂN TÍCH ỔN ĐỊNH}
+
+\section{Hàm thế nhân tạo}
+
+Để đưa khoảng cách trên mỗi cạnh về giá trị mong muốn, bài báo dùng hàm thế
+\begin{equation}\label{eq:the}
+P(d)=\Big(\frac{d\dg}{d}\Big)^2+\ln\Big(\frac{d}{d\dg}\Big)^2,\qquad
+P'(d)=\frac{2}{d}-\frac{2(d\dg)^2}{d^3}.
+\end{equation}
+
+Đạo hàm $P'(d)$ chỉ bằng 0 tại $d=d\dg$, nên đây là cực tiểu duy nhất với $P(d\dg)=1$. Khi $d<d\dg$, đạo hàm âm và lực $-P'(d)$ đẩy hai tác tử ra xa. Khi $d>d\dg$, lực đổi dấu và kéo chúng lại gần (Hình~\ref{fig:the}).
+
+\begin{figure}[H]\centering
+\includegraphics[width=.95\linewidth]{ham_the.pdf}
+\caption{Hàm thế và lực tương ứng với $d\dg=5$}\label{fig:the}
+\end{figure}
+
+Hàm thế tiến tới vô cùng khi $d\to0$, vì vậy hai tác tử có cạnh nối không thể va chạm nếu năng lượng của hệ hữu hạn. Tính chất này không áp dụng cho hai tác tử không có cạnh nối. Hàm thế cũng tiến tới vô cùng khi $d\to\infty$ nhưng chỉ tăng theo $\ln d$. Lực hút do đó giảm dần như $2/d$, còn lực đẩy ở gần tăng nhanh như $2(d\dg)^2/d^3$.
+
+\section{Luật điều khiển}
+
+Luật điều khiển của bài báo gồm ba thành phần:
+\begin{equation}\label{eq:luat}
+u_i=\underbrace{-\nabla_{r_i}P_i}_{\text{lực thế}}
+-\underbrace{\sum_{j\ne i}\alpha_i^j\frac{(\theta_i-\theta_j)\norm{v_i}}{\norm{r_i-r_j}}\,n(i)}_{\text{đồng thuận hướng}}
+-\underbrace{k\sum_{j\ne i}\alpha_i^j(v_i-v_j)}_{\text{đồng thuận vận tốc}},
+\end{equation}
+trong đó $P_i=\sum_{j\ne i}\alpha_i^jP(d_{ij})$ và
+\begin{equation}\label{eq:lucthe}
+-\nabla_{r_i}P_i=-\sum_{j\ne i}\alpha_i^jP'(d_{ij})\frac{r_i-r_j}{d_{ij}} .
+\end{equation}
+
+\textbf{Lực thế} đưa khoảng cách trên các cạnh về $d\dg_{ij}$ và tạo ra hình dạng của đội hình. Lực do cạnh $(i,j)$ tác dụng lên hai đầu có độ lớn bằng nhau và ngược chiều, nên tổng lực thế trên toàn hệ bằng 0.
+
+\textbf{Đồng thuận hướng} quay vectơ vận tốc của tác tử $i$ về phía hướng chuyển động của các tác tử lân cận. Vectơ $n(i)$ vuông góc với $v_i$, nên thành phần này không trực tiếp làm thay đổi độ lớn vận tốc. Khi tính toán, góc hướng lấy theo $\theta_i=\operatorname{atan2}(\dot y_i,\dot x_i)$ và hiệu $\theta_i-\theta_j$ được đưa về một chu kỳ quanh 0, để tránh bước nhảy $2\pi$ không có ý nghĩa vật lý.
+
+\textbf{Đồng thuận vận tốc} bằng $-k\big((L\otimes I_2)v\big)_i$. Thành phần này kéo vận tốc của các tác tử về bằng nhau và hoạt động như một bộ giảm chấn đặt trên mỗi cạnh.
+
+\section{Thông tin cần đo}
+
+Luật~\eqref{eq:luat} không dùng vị trí tuyệt đối, nên các tác tử không cần GPS và không cần tác tử dẫn đầu. Bảng~\ref{tab:do} liệt kê thông tin mỗi tác tử cần có. Lưu ý rằng chỉ đo khoảng cách là chưa đủ: lực thế cần cả phương của đoạn nối, còn đồng thuận hướng và đồng thuận vận tốc cần một hệ trục có hướng chung cho cả nhóm.
+
+\begin{table}[H]\centering
+\caption{Thông tin mỗi tác tử cần có để thực hiện luật điều khiển}\label{tab:do}
+\small
+\begin{tabularx}{\linewidth}{@{}p{3.6cm}Xp{4.2cm}@{}}
+\toprule
+Thành phần & Đại lượng cần biết & Cần hướng chung?\\ \midrule
+Lực thế & Vị trí tương đối $r_i-r_j$ & Không\\
+Đồng thuận hướng & Góc hướng $\theta_j$, khoảng cách $d_{ij}$ & Có\\
+Đồng thuận vận tốc & Vận tốc $v_j$ của tác tử lân cận & Có\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Định lý ổn định của bài báo}
+
+\begin{dinhly}[Định lý 4.1 trong~\bai]\label{dl:chinh}
+Giả sử đồ thị liên thông, khung mục tiêu cứng toàn cục và điều kiện đầu thuộc tập $U^0$. Khi đó, dọc theo nghiệm của hệ kín, mọi tác tử tiến tới cùng vận tốc và cùng hướng, khoảng cách trên mọi cạnh tiến tới $d\dg_{ij}$, và các hàm thế đạt giá trị nhỏ nhất.
+\end{dinhly}
+
+Lập luận của bài báo gồm bốn bước.
+
+\textbf{Bước 1. Chọn hàm Lyapunov.} Bài báo dùng $V=\sum_ic_iV_i$, với
+\begin{equation}\label{eq:V}
+V_i=\tfrac12\Big(\sum_{j\ne i}\alpha_i^jP(d_{ij})+\norm{v_i}^2+\theta_i^2\Big),
+\end{equation}
+trong đó $c_i$ là phần bù đại số của phần tử đường chéo thứ $i$ của $L$. Cách ghép này thuộc phương pháp xây dựng hàm Lyapunov dựa trên lý thuyết đồ thị~\cite{li2010}. Với đồ thị vô hướng liên thông, mọi $c_i$ bằng cùng một hằng số $\rho>0$.
+
+\textbf{Bước 2. Tính đạo hàm.} Số hạng $\nabla_{r_i}P_i\cdot v_i$ do thế năng sinh ra triệt tiêu với công của lực thế. Thành phần hướng vuông góc với $v_i$ nên không sinh công. Kết quả còn lại
+\begin{equation}\label{eq:Vdot}
+\dot V=\rho\sum_i\theta_i\dot\theta_i-\rho k\sum_i\sum_{j\ne i}\alpha_i^j(v_i-v_j)\cdot v_i .
+\end{equation}
+
+\textbf{Bước 3. Xét dấu.} Bài báo sử dụng quan hệ $\dot\theta_i=-\sum_j\alpha_i^j(\theta_i-\theta_j)/\norm{r_i-r_j}^2$ để viết số hạng đầu thành $-\rho\,\theta\T L_G\theta\le0$, với $L_G$ là ma trận Laplace có trọng số. Số hạng sau bằng $-\rho k\,v\T(L\otimes I_2)v\le0$. Vì vậy $\dot V\le0$.
+
+\textbf{Bước 4. Áp dụng LaSalle.} Nghiệm tiến tới tập bất biến $\Omega_0$, trong đó mọi tác tử có cùng hướng và cùng vận tốc. Trong $\Omega_0$, hai thành phần đồng thuận bằng 0 nên $u_i=-\nabla_{r_i}P_i$. Các vận tốc luôn bằng nhau nên các gia tốc cũng bằng nhau. Tổng lực thế trên toàn hệ bằng 0, do đó từng gia tốc phải bằng 0:
+\begin{equation}\label{eq:canbang}
+\nabla_{r_i}P_i=0,\qquad i=1,\dots,N.
+\end{equation}
+
+Phương trình~\eqref{eq:canbang} có hai loại nghiệm. Ở loại thứ nhất, lực trên từng cạnh đều bằng 0, tức $d_{ij}=d\dg_{ij}$. Nếu khung mục tiêu cứng toàn cục, đây chính là đội hình mục tiêu. Ở loại thứ hai, lực trên các cạnh khác 0 nhưng triệt tiêu nhau tại mỗi tác tử. Khi đó cả nhóm vẫn bay đều cùng vận tốc nhưng với hình dạng sai. Báo cáo gọi trạng thái này là \emph{cân bằng sai}. Hai loại nghiệm này ứng với các phương trình (4.17) và (4.20) trong \bai. Tập các điều kiện đầu dẫn tới hai loại nghiệm lần lượt là $U^0$ và $U\dg$.
+
+\section{Phân tích bằng năng lượng cơ học}\label{sec:nangluong}
+
+Có thể đi tới kết luận tương tự bằng một hàm đơn giản hơn là năng lượng cơ học của hệ:
+\begin{equation}\label{eq:E}
+E=\Phi+\tfrac12\sum_i\norm{v_i}^2,\qquad \Phi=\sum_{(i,j)\in E}P(d_{ij}).
+\end{equation}
+
+Do $\nabla_{r_i}\Phi=\nabla_{r_i}P_i$, đạo hàm của $E$ dọc theo nghiệm là
+\begin{equation}\label{eq:Edot}
+\dot E=\sum_iv_i\cdot(\nabla_{r_i}\Phi+u_i)=-k\,v\T(L\otimes I_2)v
+=-\frac k2\sum_{i,j}\alpha_i^j\norm{v_i-v_j}^2\le0 .
+\end{equation}
+
+Kết quả~\eqref{eq:Edot} làm rõ vai trò của từng thành phần. Lực thế chỉ chuyển đổi giữa thế năng và động năng. Đồng thuận hướng không sinh công. Chỉ đồng thuận vận tốc làm giảm năng lượng.
+
+Với $k>0$, các tập mức của $E$ bị chặn trong tọa độ tương đối, vì đồ thị liên thông và $P$ tiến tới vô cùng ở cả hai đầu. Từ $\dot E=0$ suy ra $v_i=v_j$ trên mọi cạnh, và do đồ thị liên thông nên mọi vận tốc bằng nhau. Lập luận ở bước 4 khi đó áp dụng được. Lập luận này còn cần giả thiết nghiệm không đi qua điểm gián đoạn của thành phần hướng, tức điểm mà vận tốc của hai tác tử lân cận ngược hướng nhau hoặc có một vận tốc bằng 0.
+
+Với $k=0$, ta có $\dot E\equiv0$ và năng lượng được bảo toàn. Phương trình~\eqref{eq:Edot} khi đó không cho thông tin về sự hội tụ. Tuy nhiên, nếu hệ vẫn đạt đội hình thì tốc độ cuối tính được từ năng lượng. Tại đội hình mục tiêu mọi cạnh có $P=1$, nên $E(0)=|E|+\tfrac N2\norm{\bar v}^2$, với $|E|$ là số cạnh. Suy ra
+\begin{equation}\label{eq:tocdo}
+\norm{\bar v}=\sqrt{\frac{2\,(E(0)-|E|)}{N}} .
+\end{equation}
+
+\section{Nhận xét về chứng minh}\label{sec:nhanxet}
+
+Khi kiểm tra lại các bước chứng minh, có bốn điểm cần lưu ý:
+\begin{enumerate}
+\item Quan hệ của $\dot\theta_i$ dùng ở bước 3 có mẫu số $\norm{r_i-r_j}^2$, trong khi luật điều khiển~\eqref{eq:luat} dẫn tới mẫu số $\norm{r_i-r_j}$. Ngoài ra, lực thế và đồng thuận vận tốc cũng có thành phần vuông góc với $v_i$ nên cũng làm thay đổi $\theta_i$. Bài báo chưa xét các phần này.
+\item Số hạng $\theta_i^2$ phụ thuộc cách chọn trục gốc và bị nhảy khi góc vượt qua $\pm\pi$. Hàm năng lượng $E$ không chứa góc nên tránh được vấn đề này.
+\item Với $k=0$, sự hội tụ không suy ra được từ năng lượng, do $E$ bảo toàn.
+\item Tập $U^0$ được định nghĩa là tập các điều kiện đầu dẫn tới đúng đội hình. Định lý~\ref{dl:chinh} vì vậy chưa cho biết tập này lớn đến đâu. Các tác giả cũng xem việc ước lượng $U^0$ là vấn đề cần nghiên cứu tiếp~\bai.
+\end{enumerate}
+
+Nhận xét thứ tư phù hợp với các kết quả đã biết của điều khiển đội hình dựa trên khoảng cách. Chẳng hạn, kết quả của Krick, Broucke và Francis cho các đội hình cứng vô cùng bé là ổn định tiệm cận cục bộ~\cite{krick2009}. Mục~\ref{sec:mc} sẽ đánh giá độ lớn của $U^0$ bằng mô phỏng.
+
+%==================== CHƯƠNG 4 ====================
+\chapter{TÁI HIỆN KẾT QUẢ MÔ PHỎNG}\label{ch:mophong}
+
+\section{Thiết lập mô phỏng}
+
+Bảng~\ref{tab:thietlap} tóm tắt các tham số. Bài báo không công bố số liệu điều kiện đầu, nên vị trí đầu được đọc gần đúng từ các hình trong bài báo.
+
+\begin{table}[H]\centering
+\caption{Thiết lập mô phỏng}\label{tab:thietlap}
+\small\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}p{4.1cm}X@{}}
+\toprule
+Mục & Giá trị\\ \midrule
+Ngũ giác ($N=5$) & Cạnh $d\dg=5$, đường chéo $d\dg=8{,}09$, $k=1$\\
+Thập giác ($N=10$) & Bán kính 1; $d\dg$ bằng $0{,}618$; $1{,}618$ và $2$; $k=0;\ 1;\ 5$\\
+Vị trí đầu & Đọc từ các hình của bài báo\\
+Vận tốc đầu & Độ lớn $0{,}7$; hướng ước lượng từ mũi tên trong hình hoặc chọn ngẫu nhiên và cố định\\
+Sai số tích phân & Tương đối $10^{-8}$, tuyệt đối $10^{-10}$; với $N=10$ dùng $10^{-9}$ và $10^{-11}$\\
+Tiêu chí ``đạt'' & Sai số cạnh và sai số hình đều nhỏ hơn $0{,}02$ khi mô phỏng đến $t=3000$ (riêng $k=0$ đến $t=15\,000$)\\
+Thời điểm hội tụ & Thời điểm sớm nhất mà từ đó sai số cạnh và độ lệch vận tốc đều nhỏ hơn $0{,}02$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Sai số cạnh} là độ lệch lớn nhất $\max|d_{ij}-d\dg_{ij}|$. \emph{Sai số hình} là căn trung bình bình phương khoảng cách giữa đội hình cuối và hình mục tiêu, sau khi loại bỏ phép tịnh tiến, quay và đối xứng gương tối ưu. Hai đại lượng này được tách riêng vì cạnh đúng chưa chắc hình đúng.
+
+Vận tốc đầu là nguồn khác biệt chính so với bài báo. Với Hình 5.6 và các mô phỏng $N=10$, hướng ước lượng từ mũi tên dẫn tới cân bằng sai, nên báo cáo dùng một bộ hướng ngẫu nhiên cố định cho kết quả hội tụ như bài báo. Do vậy, tiêu chí so sánh là kết luận định tính của từng hình. Quỹ đạo và tọa độ cuối không thể trùng về trị số.
+
+\section{Chương trình mô phỏng}
+
+Hệ kín được viết thành hệ phương trình vi phân bậc nhất $4N$ chiều với trạng thái gồm vị trí và vận tốc. Đoạn mã sau trích từ hàm \texttt{dong\_luc.m}, tính ba thành phần của luật điều khiển~\eqref{eq:luat}:
+
+\lstinputlisting[firstline=6,lastline=22]{matlab/dong_luc.m}
+
+Ma trận \texttt{dx}, \texttt{dy} chứa hiệu tọa độ của mọi cặp tác tử. Biến \texttt{c} là hệ số $P'(d_{ij})/d_{ij}$, được nhân với ma trận kề để chỉ giữ lại các cặp có cạnh nối. Thành phần hướng dùng đẳng thức $\norm{v_i}n(i)=(-\dot y_i,\ \dot x_i)$ nên không phải chia cho độ lớn vận tốc.
+
+Chương trình được viết ở hai phiên bản độc lập. Phiên bản Python dùng bộ giải Runge--Kutta bậc 8 (DOP853) và là nguồn của các hình vẽ, số liệu trong báo cáo. Phiên bản Matlab dùng bộ giải \texttt{ode45} và được in đầy đủ trong phụ lục. Để kiểm chứng, mã Matlab được chạy với cùng điều kiện đầu trên phần mềm GNU Octave 8.4, là phần mềm tương thích cú pháp Matlab. Bảng~\ref{tab:kiemchung} so sánh kết quả của hai phiên bản.
+
+\begin{table}[H]\centering
+\caption{So sánh kết quả của phiên bản Python và phiên bản Matlab (chạy trên Octave)}\label{tab:kiemchung}
+\small
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Thí nghiệm & Đại lượng & Python & Matlab (Octave)\\ \midrule
+$N=5$, Hình 5.2 & Sai số hình & 3,471 & 3,471\\
+$N=5$, Hình 5.3 & Sai số hình & 3,304 & 3,304\\
+$N=5$, Hình 5.5 & Sai số hình & 2,351 & 2,351\\
+$N=5$, Hình 5.4; 5.6; 5.7 & Kết luận & Đạt & Đạt\\
+$N=10$, $k=0$ & Thời điểm hội tụ; tốc độ cuối & 57,5; 3,549 & 57,5; 3,549\\
+$N=10$, $k=1$ & Thời điểm hội tụ; tốc độ cuối & 63,1; 1,313 & 63,1; 1,313\\
+$N=10$, $k=5$ & Thời điểm hội tụ; tốc độ cuối & 233,9; 0,669 & 233,9; 0,669\\
+Quét $k$ (13 giá trị) & Thời điểm hội tụ, số ca kẹt & Bảng~\ref{tab:quetk} & Trùng\\
+Thử 200 điều kiện đầu & Số ca từng loại & Bảng~\ref{tab:mc} & Trùng\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Hai phiên bản dùng bộ giải khác nhau nhưng cho cùng kết quả đến chữ số được in. Điều này cho thấy các kết luận không phụ thuộc vào cách lập trình hoặc bộ giải.
+
+\section{Ảnh hưởng của loại đồ thị}
+
+Sáu trường hợp với $N=5$, $k=1$ tương ứng với Hình 5.2 đến 5.7 của bài báo. Bảng~\ref{tab:loaidothi} tổng hợp kết quả.
+
+\begin{table}[H]\centering
+\caption{Kết quả với các loại đồ thị khác nhau, $N=5$, $k=1$, xét tại $t=3000$}\label{tab:loaidothi}
+\small
+\begin{tabular}{@{}cllccl@{}}
+\toprule
+\begin{tabular}{@{}c@{}}Hình trong\\bài báo\end{tabular} & Đồ thị & Bài báo & \begin{tabular}{@{}c@{}}Sai số\\cạnh\end{tabular} & \begin{tabular}{@{}c@{}}Sai số\\hình\end{tabular} & Tái hiện\\ \midrule
+5.2 & (b) không cứng & Sai hình & $<10^{-8}$ & 3,47 & Đúng cạnh, sai hình\\
+5.3 & (b) không cứng & Sai hình, khác 5.2 & $<10^{-8}$ & 3,30 & Đúng cạnh, sai hình\\
+5.4 & (c) cứng & Đạt & $<10^{-8}$ & $<10^{-8}$ & Đạt\\
+5.5 & (c) cứng & Lật cục bộ & $<10^{-8}$ & 2,35 & Đỉnh 5 lật vào trong\\
+5.6 & (d) cứng toàn cục & Đạt & $<10^{-8}$ & $<10^{-8}$ & Đạt\\
+5.7 & (e) cứng toàn cục & Đạt & $<10^{-8}$ & $<10^{-8}$ & Đạt\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Cả sáu trường hợp đều cho kết luận trùng với bài báo.
+
+\subsection{Đồ thị không cứng}
+
+Hình~\ref{fig:52} và Hình~\ref{fig:53} dùng cùng đồ thị vòng (b) nhưng khác điều kiện đầu. Trong cả hai trường hợp, mọi khoảng cách trên cạnh tiến về 5 và các tác tử chuyển động cùng vận tốc. Hình cuối lại là hai ngũ giác méo khác nhau. Khung (b) thiếu hai ràng buộc so với mức tối thiểu $2N-3=7$, nên có vô số hình cùng thỏa mãn độ dài cạnh và điều kiện đầu quyết định hình nào được tạo ra.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.84\linewidth]{fig5_2.pdf}
+\caption{Đồ thị không cứng (b), bộ điều kiện đầu thứ nhất (ứng với Hình 5.2 của~\bai)}\label{fig:52}
+\end{figure}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.84\linewidth]{fig5_3.pdf}
+\caption{Đồ thị không cứng (b), bộ điều kiện đầu thứ hai (ứng với Hình 5.3 của~\bai)}\label{fig:53}
+\end{figure}
+
+\subsection{Đồ thị cứng}
+
+Đồ thị (c) có đủ 7 cạnh. Với bộ điều kiện đầu ở Hình~\ref{fig:54}, hệ tạo đúng ngũ giác đều. Tại mốc $t=400$ của bài báo, sai số hình trong mô phỏng này còn $0{,}09$ và tiếp tục giảm về 0 khi mô phỏng đến $t=3000$.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.84\linewidth]{fig5_4.pdf}
+\caption{Đồ thị cứng (c), trường hợp đạt đội hình (ứng với Hình 5.4 của~\bai)}\label{fig:54}
+\end{figure}
+
+Với bộ điều kiện đầu ở Hình~\ref{fig:55}, đỉnh 5 nằm lật vào phía trong qua đường thẳng 1--4. Hai cạnh 5--1 và 5--4 vẫn dài đúng 5 nên lực thế bằng 0 và hệ không có tác động nào để sửa hình. Kết quả này minh họa trực tiếp sự khác nhau giữa tính cứng và tính cứng toàn cục.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.84\linewidth]{fig5_5.pdf}
+\caption{Đồ thị cứng (c), trường hợp đỉnh 5 bị lật (ứng với Hình 5.5 của~\bai)}\label{fig:55}
+\end{figure}
+
+\subsection{Đồ thị cứng toàn cục}
+
+Hình~\ref{fig:56} và Hình~\ref{fig:57} ứng với đồ thị (d) và (e). Cả hai đều tạo đúng ngũ giác đều. Trong Hình~\ref{fig:56}, các khoảng cách gần như không đổi trong một khoảng dài trước khi tiến về giá trị mong muốn. Hệ đã đi qua lân cận của một cân bằng sai rồi mới thoát ra. Với Hình~\ref{fig:57}, sai số hình tại $t=300$ còn $0{,}22$ và về 0 khi mô phỏng tiếp đến $t=3000$.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.84\linewidth]{fig5_6.pdf}
+\caption{Đồ thị cứng toàn cục (d) (ứng với Hình 5.6 của~\bai)}\label{fig:56}
+\end{figure}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.84\linewidth]{fig5_7.pdf}
+\caption{Đồ thị cứng toàn cục (e) (ứng với Hình 5.7 của~\bai)}\label{fig:57}
+\end{figure}
+
+Trường hợp Hình~\ref{fig:56} rất nhạy với điều kiện đầu. Khi làm tròn các góc vận tốc đầu tới $1^\circ$ và giữ nguyên mọi tham số khác, hệ dừng ở cân bằng sai với sai số cạnh $1{,}42$. Thử tám bộ hướng ngẫu nhiên với cùng vị trí đầu, chỉ ba bộ đạt đội hình. Tính cứng toàn cục vì vậy bảo đảm hình đúng khi mọi cạnh đã đúng, nhưng không bảo đảm mọi cạnh sẽ đúng.
+
+\section{Ảnh hưởng của hệ số đồng thuận vận tốc}\label{sec:k}
+
+Thí nghiệm thứ hai dùng $N=10$ tác tử và đồ thị thập giác 18 cạnh (Hình~\ref{fig:thapgiac}). Ba giá trị $k=0$, $1$ và $5$ được chạy từ cùng một điều kiện đầu.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\linewidth]{fig5_8.pdf}
+\caption{Đồ thị cứng toàn cục với $N=10$ và trạng thái đầu (ứng với Hình 5.8 của~\bai)}\label{fig:thapgiac}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Ảnh hưởng của hệ số $k$ với $N=10$}\label{tab:k}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $k=0$ & $k=1$ & $k=5$\\ \midrule
+Bài báo: thời điểm ổn định & 13\,000 & khoảng 60 & khoảng 200\\
+Tái hiện: thời điểm hội tụ & 57,5 & 63,1 & 233,9\\
+Tái hiện: tốc độ chung cuối $\norm{\bar v}$ & 3,55 & 1,31 & 0,67\\
+Kết luận tái hiện & Đạt & Đạt & Đạt\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Với $k=1$ và $k=5$, thời điểm hội tụ gần với giá trị bài báo nêu (Hình~\ref{fig:k1} và Hình~\ref{fig:k5}). Cả hai nguồn đều cho thấy $k=5$ hội tụ chậm hơn $k=1$. Khi $k$ lớn, chuyển động tương đối bị cản mạnh, trong khi các tác tử cần chuyển động tương đối để về đúng vị trí.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.86\linewidth]{fig5_10.pdf}
+\caption{Kết quả với $N=10$, $k=1$ (ứng với Hình 5.10 của~\bai)}\label{fig:k1}
+\end{figure}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.86\linewidth]{fig5_11.pdf}
+\caption{Kết quả với $N=10$, $k=5$ (ứng với Hình 5.11 của~\bai)}\label{fig:k5}
+\end{figure}
+
+Trường hợp $k=0$ khác bài báo về thời gian (Hình~\ref{fig:k0}). Mô phỏng này hội tụ ở $t\approx58$, còn bài báo ghi nhận $t=13\,000$. Khi thay hướng vận tốc đầu bằng 10 bộ ngẫu nhiên, chỉ 4 bộ đạt đội hình, 6 bộ còn lại dừng ở cân bằng sai. Kết quả với $k=0$ do đó phụ thuộc mạnh vào vận tốc đầu, là số liệu bài báo không công bố, nên chưa thể xác định nguyên nhân cụ thể của chênh lệch.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.86\linewidth]{fig5_9.pdf}
+\caption{Kết quả với $N=10$, $k=0$: đội hình tại $t=15\,000$ và khoảng cách trong giai đoạn đầu (ứng với Hình 5.9 của~\bai)}\label{fig:k0}
+\end{figure}
+
+Dù khác về thời gian, hai kết quả cùng cho thấy quãng đường di chuyển rất dài khi $k=0$. Trong mô phỏng này, tốc độ cuối gấp khoảng 2,7 lần trường hợp $k=1$ và tọa độ cuối có độ lớn khoảng $5\times10^4$. Công thức~\eqref{eq:tocdo} giải thích trị số đó: với $E(0)=80{,}98$, $|E|=18$ và $N=10$, tốc độ cuối tính được là $\sqrt{2(80{,}98-18)/10}=3{,}55$, trùng với kết quả mô phỏng.
+
+Giai đoạn cuối của quá trình hội tụ diễn ra chậm. Với $k=5$, sai số hình còn $0{,}033$ tại $t=400$ và giảm xuống $0{,}016$ tại $t=3000$. Điều này phù hợp với kết quả ở Bảng~\ref{tab:cung}: ma trận cứng tại thập giác đều chỉ có hạng 16, nên tồn tại một kiểu biến dạng mà độ dài các cạnh hầu như không đổi ở bậc nhất. Lực kéo hình về đúng vị trí theo kiểu biến dạng này rất yếu. Vì vậy, thời điểm hội tụ trong Bảng~\ref{tab:k} chỉ nói về độ dài cạnh và vận tốc, chưa phải thời điểm sai số hình đạt ngưỡng.
+
+%==================== CHƯƠNG 5 ====================
+\chapter{THÍ NGHIỆM MỞ RỘNG VÀ ĐÁNH GIÁ}
+
+\section{Kiểm chứng năng lượng}
+
+Hình~\ref{fig:nangluong}(a) vẽ năng lượng $E(t)$ của ba mô phỏng trong mục~\ref{sec:k}. Với $k=1$ và $k=5$, năng lượng giảm trong suốt quá trình; mức tăng lớn nhất giữa hai bước lưu chỉ cỡ sai số làm tròn ($10^{-14}$). Với $k=0$, năng lượng giữ ở mức $80{,}98$, độ lệch lớn nhất trong toàn bộ thời gian mô phỏng cỡ $10^{-8}$. Các kết quả này khớp với phương trình~\eqref{eq:Edot}.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\linewidth]{nang_luong.pdf}
+\caption{Năng lượng cơ học và năng lượng nội theo thời gian, $N=10$}\label{fig:nangluong}
+\end{figure}
+
+Hình~\ref{fig:nangluong}(b) vẽ năng lượng nội $E_{\text{nội}}=E-|E|-\tfrac N2\norm{\bar v}^2$, tức phần còn lại sau khi trừ thế năng nhỏ nhất và động năng của chuyển động chung. Đại lượng này tiến về 0 khi hệ đạt đội hình. Trong trường hợp $k=0$, năng lượng nội vẫn giảm dù $E$ không đổi. Nguyên nhân là đồng thuận hướng làm tổng động lượng của nhóm thay đổi, nhờ đó năng lượng dao động chuyển dần thành động năng của chuyển động chung. Đây là lý do tốc độ cuối lớn khi $k=0$.
+
+\section{Quét hệ số đồng thuận vận tốc}
+
+Bài báo chỉ thử ba giá trị của $k$ và nêu việc chọn $k$ tối ưu là hướng nghiên cứu tiếp. Báo cáo chạy thêm 13 giá trị từ $0{,}1$ đến $10$ với cùng điều kiện đầu của mục~\ref{sec:k}. Kết quả được trình bày trong Bảng~\ref{tab:quetk} và Hình~\ref{fig:quetk}.
+
+\begin{table}[H]\centering
+\caption{Thời điểm hội tụ theo hệ số $k$, $N=10$}\label{tab:quetk}
+\small\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lccccccccccccc@{}}
+\toprule
+$k$ & 0,1 & 0,2 & 0,3 & 0,5 & 0,7 & 1 & 1,5 & 2 & 3 & 4 & 5 & 7 & 10\\ \midrule
+$t$ hội tụ & kẹt & kẹt & kẹt & 40,5 & kẹt & 63,5 & 82,0 & 104 & 148 & 191 & 234 & 320 & 448\\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize ``Kẹt'': hệ dừng ở cân bằng sai. Bước lưu là 0,5 nên giá trị tại $k=1$ khác Bảng~\ref{tab:k} khoảng 0,4.
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.72\linewidth]{quet_k.pdf}
+\caption{Thời điểm hội tụ theo hệ số $k$}\label{fig:quetk}
+\end{figure}
+
+Khi $k\ge1$, thời điểm hội tụ tăng gần tuyến tính theo $k$, khoảng 43 đơn vị thời gian cho mỗi đơn vị $k$ khi $k$ từ 2 trở lên. Khi $k<1$, hệ có thể nhanh hơn, với kết quả tốt nhất ở $k=0{,}5$, nhưng bốn trong năm giá trị thử bị kẹt. Với điều kiện đầu này, có sự đánh đổi giữa tốc độ hội tụ và khả năng đạt đúng đội hình. Kết quả chỉ dựa trên một điều kiện đầu, nên chưa thể xem $k=0{,}5$ là giá trị tối ưu chung.
+
+\section{Thử Monte Carlo với điều kiện đầu ngẫu nhiên}\label{sec:mc}
+
+Thí nghiệm này đánh giá khả năng đạt đội hình của bốn đồ thị (b) đến (e). Có 200 điều kiện đầu được tạo ngẫu nhiên, với vị trí phân bố đều trong $[0,15]^2$ và mỗi thành phần vận tốc theo phân bố chuẩn $\mathcal N(0;\,0{,}7^2)$. Cả bốn đồ thị dùng chung 200 điều kiện đầu, với $k=1$ và thời gian mô phỏng $t=2000$. Kết quả được trình bày trong Bảng~\ref{tab:mc} và Hình~\ref{fig:mc}.
+
+\begin{table}[H]\centering
+\caption{Kết quả thử 200 điều kiện đầu ngẫu nhiên, $N=5$, $k=1$}\label{tab:mc}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Đồ thị & Đạt đội hình & Đúng cạnh, sai hình & Kẹt ở cân bằng sai\\ \midrule
+(b) không cứng & 0 (0\,\%) & 200 (100\,\%) & 0 (0\,\%)\\
+(c) cứng & 15 (7,5\,\%) & 185 (92,5\,\%) & 0 (0\,\%)\\
+(d) cứng toàn cục & 124 (62\,\%) & 0 (0\,\%) & 76 (38\,\%)\\
+(e) cứng toàn cục & 127 (63,5\,\%) & 0 (0\,\%) & 73 (36,5\,\%)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.9\linewidth]{monte_carlo.pdf}
+\caption{Tỉ lệ kết quả theo loại đồ thị trong thử Monte Carlo}\label{fig:mc}
+\end{figure}
+
+Kết quả cho thấy hai điều. Thứ nhất, hai đồ thị cứng toàn cục không có trường hợp nào đúng cạnh mà sai hình, phù hợp với lý thuyết ở Chương 2. Thứ hai, trung bình khoảng 37\,\% điều kiện đầu của hai đồ thị này dẫn tới cân bằng sai. Với 200 mẫu, khoảng tin cậy 95\,\% của mỗi tỉ lệ kẹt vào khoảng $\pm7$ điểm phần trăm, nên chưa thể kết luận đồ thị (e) tốt hơn đồ thị (d).
+
+Đồ thị (b) và (c) không bị kẹt nhưng phần lớn hoặc toàn bộ kết quả có hình sai. Thêm cạnh giúp hình dạng được xác định duy nhất, đồng thời làm xuất hiện các trạng thái mà lực trên các cạnh triệt tiêu nhau. Định lý~\ref{dl:chinh} vì vậy đúng trong phạm vi $U^0$, nhưng $U^0$ không bao gồm hầu hết các điều kiện đầu trong miền đã thử.
+
+\section{Đánh giá chung}
+
+Phương pháp của bài báo có ba ưu điểm. Luật điều khiển là phân tán và không cần vị trí tuyệt đối. Số cạnh cần dùng nhỏ, ví dụ thập giác cần 18 cạnh thay vì 45 cạnh của đồ thị đầy đủ. Cùng một luật điều khiển áp dụng được cho các hình mục tiêu khác nhau, chỉ cần thay đồ thị và khoảng cách mong muốn.
+
+Bên cạnh đó, phương pháp còn các hạn chế sau:
+\begin{itemize}
+\item Hệ có thể dừng ở cân bằng sai, ngay cả khi đồ thị cứng toàn cục.
+\item Hai tác tử không có cạnh nối vẫn có thể va chạm.
+\item Các tác tử cần một hướng tham chiếu chung.
+\item Với đội hình có tính đối xứng cao như thập giác đều, giai đoạn cuối hội tụ chậm.
+\end{itemize}
+
+Phần tái hiện cũng có giới hạn. Vị trí đầu được đọc gần đúng từ hình, vận tốc đầu không trùng với bài báo, và một số bộ hướng được chọn để có kết quả hội tụ. Do đó, phần so sánh với bài báo chỉ có giá trị ở mức định tính.
+
+%==================== KẾT LUẬN ====================
+\chuongphu{KẾT LUẬN}
+
+Báo cáo đã trình bày phương pháp điều khiển đội hình của Xiao và Zhou cho hệ đa tác tử, trong đó hình mục tiêu được mô tả bằng khoảng cách trên các cạnh của một đồ thị cứng toàn cục. Luật điều khiển kết hợp lực thế, đồng thuận hướng và đồng thuận vận tốc. Phần lý thuyết đã làm rõ vai trò của từng thành phần và chỉ ra rằng năng lượng cơ học là một hàm Lyapunov đơn giản hơn hàm dùng trong bài báo.
+
+Các mô phỏng tái hiện được kết luận định tính của phần mô phỏng trong bài báo. Đồ thị không cứng cho hình phụ thuộc điều kiện đầu, đồ thị cứng có thể bị lật cục bộ, còn đồ thị cứng toàn cục tạo được đúng ngũ giác đều. Với mười tác tử, thời điểm hội tụ khi $k=1$ và $k=5$ lần lượt là 63 và 234, gần với các mức 60 và 200 của bài báo. Trường hợp $k=0$ khác nhiều về thời gian và phụ thuộc mạnh vào vận tốc đầu.
+
+Các thí nghiệm mở rộng cho thêm ba kết quả. Khi $k=0$, năng lượng được bảo toàn và tốc độ cuối của nhóm tính được từ năng lượng ban đầu. Khi quét hệ số $k$ với một điều kiện đầu, giá trị nhỏ có thể cho hội tụ nhanh nhưng dễ dẫn tới cân bằng sai. Khi thử 200 điều kiện đầu ngẫu nhiên, đồ thị cứng toàn cục loại bỏ hoàn toàn trường hợp đúng cạnh nhưng sai hình, song khoảng 37\,\% trường hợp vẫn bị kẹt.
+
+Hạn chế chính của báo cáo là điều kiện đầu không trùng hoàn toàn với bài báo và chưa có thực nghiệm trên thiết bị thật. Hướng phát triển tiếp theo là ước lượng tập $U^0$, bổ sung cơ chế thoát khỏi cân bằng sai, tránh va chạm giữa các tác tử không có cạnh nối, và xét ảnh hưởng của trễ truyền thông, nhiễu cũng như đồ thị có hướng.
+
+Qua bài tập lớn, chúng em hiểu rõ hơn mối liên hệ giữa cấu trúc mạng và hành vi của hệ điều khiển, đồng thời rèn luyện được cách kiểm chứng một kết quả lý thuyết bằng mô phỏng. Chúng em xin cảm ơn giảng viên phụ trách học phần đã tạo điều kiện để chúng em hoàn thành báo cáo này.
+
+%==================== TÀI LIỆU THAM KHẢO ====================
+\begingroup\setstretch{1.2}\sloppy
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+\bibitem{xiao2023} Y. Xiao and L. Zhou, ``Dynamic modelling and numerical simulation of formation control for intelligent multi-agent system with target geometric configuration,'' \emph{Applied Mathematics and Computation}, vol. 444, art. 127826, 2023, doi: 10.1016/j.amc.2022.127826.
+\bibitem{oh2015} K.-K. Oh, M.-C. Park, and H.-S. Ahn, ``A survey of multi-agent formation control,'' \emph{Automatica}, vol. 53, pp. 424--440, 2015.
+\bibitem{olfati2004} R. Olfati-Saber and R. M. Murray, ``Consensus problems in networks of agents with switching topology and time-delays,'' \emph{IEEE Transactions on Automatic Control}, vol. 49, no. 9, pp. 1520--1533, 2004.
+\bibitem{laman1970} G. Laman, ``On graphs and rigidity of plane skeletal structures,'' \emph{Journal of Engineering Mathematics}, vol. 4, pp. 331--340, 1970.
+\bibitem{hendrickson1992} B. Hendrickson, ``Conditions for unique graph realizations,'' \emph{SIAM Journal on Computing}, vol. 21, no. 1, pp. 65--84, 1992.
+\bibitem{connelly2005} R. Connelly, ``Generic global rigidity,'' \emph{Discrete \& Computational Geometry}, vol. 33, no. 4, pp. 549--563, 2005.
+\bibitem{jackson2005} B. Jackson and T. Jordán, ``Connected rigidity matroids and unique realizations of graphs,'' \emph{Journal of Combinatorial Theory, Series B}, vol. 94, no. 1, pp. 1--29, 2005.
+\bibitem{connelly1982} R. Connelly, ``Rigidity and energy,'' \emph{Inventiones Mathematicae}, vol. 66, no. 1, pp. 11--33, 1982.
+\bibitem{khalil2002} H. K. Khalil, \emph{Nonlinear Systems}, 3rd ed. Upper Saddle River, NJ, USA: Prentice Hall, 2002.
+\bibitem{li2010} M. Y. Li and Z. Shuai, ``Global-stability problem for coupled systems of differential equations on networks,'' \emph{Journal of Differential Equations}, vol. 248, no. 1, pp. 1--20, 2010.
+\bibitem{krick2009} L. Krick, M. E. Broucke, and B. A. Francis, ``Stabilisation of infinitesimally rigid formations of multi-robot networks,'' \emph{International Journal of Control}, vol. 82, no. 3, pp. 423--439, 2009.
+\end{thebibliography}
+\endgroup
+
+%==================== PHỤ LỤC ====================
+\appendix
+\makeatletter\addtocontents{toc}{\protect\renewcommand{\protect\chaptertocname}{PHỤ LỤC}}\makeatother
+\chapter{MÃ NGUỒN MATLAB}
+\singlespacing
+
+Chương trình cần Matlab R2016b trở lên và không dùng toolbox. Đặt tất cả các tệp trong cùng một thư mục rồi chạy \texttt{chay\_tat\_ca}. Bảng~\ref{tab:tep} cho biết mỗi tệp phục vụ kết quả nào trong báo cáo.
+
+\begin{table}[H]\centering
+\caption{Các tệp mã nguồn Matlab}\label{tab:tep}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Tệp & Chức năng\\ \midrule
+\texttt{chay\_tat\_ca.m} & Chạy toàn bộ các thí nghiệm\\
+\texttt{cau\_hinh\_do\_thi.m} & Hình mục tiêu, đồ thị và các ma trận $A_G$, $B_G$, $L$\\
+\texttt{dong\_luc.m}, \texttt{mo\_phong.m} & Luật điều khiển~\eqref{eq:luat} và tích phân số\\
+\texttt{danh\_gia.m}, \texttt{khoang\_cach.m}, \texttt{do\_dai\_mong\_muon.m} & Sai số cạnh, sai số hình và kết luận\\
+\texttt{thoi\_diem\_hoi\_tu.m}, \texttt{nang\_luong.m} & Thời điểm hội tụ và năng lượng~\eqref{eq:E}\\
+\texttt{bang\_tinh\_cung.m} & Bảng~\ref{tab:cung}\\
+\texttt{thi\_nghiem\_do\_thi.m} & Bảng~\ref{tab:loaidothi}\\
+\texttt{dieu\_kien\_dau\_thap\_giac.m}, \texttt{thi\_nghiem\_k.m} & Bảng~\ref{tab:k}\\
+\texttt{quet\_k.m} & Bảng~\ref{tab:quetk}\\
+\texttt{monte\_carlo.m} & Bảng~\ref{tab:mc}; đọc 200 điều kiện đầu từ tệp \texttt{dieu\_kien\_dau\_mc.csv} nộp kèm\\
+\texttt{ve\_ket\_qua.m} & Vẽ đội hình cuối và khoảng cách theo thời gian\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\newcommand{\tep}[1]{\needspace{6\baselineskip}\subsection*{\texttt{\detokenize{#1}}}\lstinputlisting{matlab/#1}}
+\tep{chay_tat_ca.m}
+\tep{cau_hinh_do_thi.m}
+\tep{dong_luc.m}
+\tep{mo_phong.m}
+\tep{danh_gia.m}
+\tep{khoang_cach.m}
+\tep{do_dai_mong_muon.m}
+\tep{thoi_diem_hoi_tu.m}
+\tep{nang_luong.m}
+\tep{bang_tinh_cung.m}
+\tep{thi_nghiem_do_thi.m}
+\tep{dieu_kien_dau_thap_giac.m}
+\tep{thi_nghiem_k.m}
+\tep{quet_k.m}
+\tep{monte_carlo.m}
+\tep{ve_ket_qua.m}
+\end{document}

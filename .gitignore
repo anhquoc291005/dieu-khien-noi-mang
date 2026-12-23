@@ -11,3 +11,7 @@ __pycache__/
 .DS_Store
 .vscode/
 ~$*.pptx
+
+# PDF do nhom tu tao (bao cao, hinh, slide) thi duoc dua len
+!slide_thuyet_trinh.pdf
+!bao_cao/**/*.pdf
